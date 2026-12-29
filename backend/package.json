@@ -15,8 +15,7 @@
     "@temporalio/worker": "1.28.0",
     "@temporalio/workflow": "1.28.0",
     "cors": "^2.8.5",
-    "express": "^5.3.0",
-    "hotel-rate-comparator": "file:.."
+    "express": "^5.3.0"
   },
   "devDependencies": {
     "@temporalio/testing": "1.28.0",
