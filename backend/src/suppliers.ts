@@ -1,12 +1,12 @@
 import { Request, Response, Router } from 'express';
-import { HotelOffer } from './types';
+import { Hotel } from './types';
 
 type SupplierMode = 'normal' | 'delay' | 'timeout' | 'empty' | 'error' | 'flaky';
 
 interface SupplierConfig {
   name: string;
   envVar: 'SUPPLIER_A_MODE' | 'SUPPLIER_B_MODE';
-  hotels: readonly HotelOffer[];
+  hotels: readonly Hotel[];
 }
 
 const SUPPLIER_A: SupplierConfig = {
@@ -48,7 +48,7 @@ function getMode(envVar: SupplierConfig['envVar']): SupplierMode {
   }
 }
 
-function sendAfterDelay(res: Response, hotels: readonly HotelOffer[], ms: number): void {
+function sendAfterDelay(res: Response, hotels: readonly Hotel[], ms: number): void {
   const timer = setTimeout(() => {
     if (!res.writableEnded) {
       res.json(hotels);

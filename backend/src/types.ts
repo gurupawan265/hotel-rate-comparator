@@ -1,18 +1,22 @@
-export interface HotelOffer {
-  hotelId: string;
-  name: string;
-  price: number;
-}
+export type SupplierName = 'Supplier A' | 'Supplier B';
 
-export interface SearchRequest {
+export interface SearchInput {
   city: string;
   checkIn: string;
   checkOut: string;
 }
 
-export interface BestHotelResult {
+export interface Hotel {
   hotelId: string;
   name: string;
   price: number;
-  supplier: 'Supplier A' | 'Supplier B';
+}
+
+export type HotelResult = Hotel & {
+  supplier: SupplierName;
+};
+
+export interface SearchResult {
+  hotel: HotelResult | null;
+  message?: string;
 }
